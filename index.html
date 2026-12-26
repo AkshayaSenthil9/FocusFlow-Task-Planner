@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | Smart Task Planner</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <span>FocusFlow</span>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active">▦ Dashboard</a>
+                <a href="#task-section" class="menu-item">✓ My Tasks</a>
+                <a href="#task-form" class="menu-item">＋ Add Task</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="quote-box">
+                    <span>✧ Daily Motivation</span>
+                    <p>"Small steps every day lead to big results."</p>
+                </div>
+                <p class="sidebar-footer">Focus on what matters.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">YOUR PRODUCTIVITY SPACE</p>
+                    <h1>Good Day! <span>✦</span></h1>
+                    <p class="date-text" id="currentDate">Loading date...</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>My Workspace</strong>
+                        <small>Personal Planner</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+                <div>
+                    <p class="banner-label">LET'S GET THINGS DONE</p>
+                    <h2>Plan your day.<br>Make it productive.</h2>
+                    <p>Organize your tasks and make every moment count.</p>
+                    <a href="#task-form" class="banner-button">+ Create New Task</a>
+                </div>
+                <div class="banner-art">✦</div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>All your tasks</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <small>Waiting to be done</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Great progress!</small>
+                </div>
+
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-section">
+                <div class="progress-heading">
+                    <div>
+                        <h3>Daily Progress</h3>
+                        <p>Keep moving towards your goals.</p>
+                    </div>
+                    <strong id="progressPercent">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </section>
+
+            <!-- Add Task -->
+            <section class="task-form-section" id="task-form">
+                <div class="section-heading">
+                    <div>
+                        <h3>Create a New Task</h3>
+                        <p>Add something important to your day.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="taskTitle">Task Name</label>
+                            <input type="text" id="taskTitle"
+                                placeholder="What do you need to do?"
+                                maxlength="100" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="taskCategory">Category</label>
+                            <select id="taskCategory">
+                                <option value="Personal">Personal</option>
+                                <option value="Study">Study</option>
+                                <option value="Work">Work</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="taskDate">Due Date</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="add-button" id="submitButton">
+                        + Add Task
+                    </button>
+
+                    <button type="button" class="cancel-button"
+                        id="cancelEdit" hidden>
+                        Cancel
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Task List -->
+            <section class="task-section" id="task-section">
+
+                <div class="section-heading task-heading">
+                    <div>
+                        <h3>My Tasks</h3>
+                        <p>Your daily activities at one place.</p>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Pending">Pending</button>
+                    <button class="filter-btn" data-filter="Completed">Completed</button>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">✧</div>
+                        <h4>No tasks yet!</h4>
+                        <p>Create your first task to get started.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>© 2026 FocusFlow. Stay focused. Stay productive. ✦</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
